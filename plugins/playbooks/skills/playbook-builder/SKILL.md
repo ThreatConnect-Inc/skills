@@ -31,9 +31,10 @@ Skip this when the user has directed the exact change ("set X to Y and test it")
 
 1. **Restate** in a few lines: the goal, how it is triggered, inputs and outputs, the apps you expect to use, branching, test data, the target instance, and what must not change.
 2. **Label each assumption by source**: from this conversation, from project files or earlier sessions (env files, backup folder, naming, instance, prior playbooks), or your own default. Confirm anything that came from history or your own default; do not apply it silently.
-3. **Ask the open questions in one round** (AskUserQuestion), each with a recommended default. Typical gaps: which instance; new playbook or edit of an existing one; what the output is for; failure behaviour (error message, retry, silent); who may activate it; whether production data may be touched.
+3. **Ask the open questions in one round** (AskUserQuestion), each with a recommended default. Typical gaps: which instance; new playbook or edit of an existing one; for a new playbook, its name and labels (offer about three name options plus Other, and suggest labels so it can be found later; include a skip option, and once skipped do not ask again that session); whether they prefer readable utility apps (String / Array Operations) over compact JMESPath (default: a utility app for a single simple operation, see ARCH-7 in `playbook-explorer/references/best_practices.md`); what the output is for; failure behaviour (error message, retry, silent); who may activate it; whether production data may be touched.
 4. **Pause for a yes at two checkpoints:** after proposing the job graph in plain terms (before writing JSON), and before the first push (Step 5). Later pushes within the agreed design need only the usual change confirmation.
 5. If the answers change the design, restate it once and move on; do not turn this into a questionnaire.
+6. **Stop and ask mid-build instead of trying alternatives.** When the next step is ambiguous, or two approaches have already failed (a push rejected, an app's parameter shape unknown, an unexpected runtime result), pause and put the choice to the user with a recommended option. Extra silent attempts cost tokens and often head somewhere the user did not want. This does not apply to routine fixes inside the agreed design.
 
 ## Step 1 — Connect to the right instance
 
@@ -52,6 +53,7 @@ Work on a copy of the fetched file; never edit the only copy. Make the smallest 
 - Set Variable values: the `variable_mapping` param is a JSON **string** (`[{"key":...,"value":...}]`) — parse, edit, re-serialize compactly.
 - Model settings: `jobList[].languageModelConfiguration`.
 - Graph: `jobList`, `playbookConnectionList`, `playbookTriggerList`. Adding/rewiring jobs is higher risk — see `playbook-explorer/references/app_type_cheatsheet.md` and copy the shape of an existing job of that type. `#App:<jobId>:<var>!String` references must use real job ids in the same playbook.
+- **Layout:** when you add or place jobs, set their positions by `references/layout.md` so the Designer graph is readable, especially around iterators. Never re-arrange a layout the user arranged by hand.
 - Always **start from the latest version you intend to build on** (re-fetch right before editing; if you're iterating on a draft, fetch it by draft id). Editing a stale copy silently drops the user's Designer changes.
 
 ## Dev playbooks run at DEBUG/TRACE

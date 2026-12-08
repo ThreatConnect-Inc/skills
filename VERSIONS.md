@@ -9,15 +9,15 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 | Plugin | Version | Last updated |
 |---|---|---|
 | `cti` | 0.4.0 | 2026-10-29 |
-| `playbooks` | 0.4.1 | 2026-11-19 |
+| `playbooks` | 0.5.0 | 2026-12-08 |
 
 ## Skills
 
 | Skill | Version | Last updated | Plugin |
 |---|---|---|---|
 | `intel-lookup` | 0.1.2 | 2026-10-29 | `cti` |
-| `playbook-builder` | 0.2.1 | 2026-11-19 | `playbooks` |
-| `playbook-explorer` | 0.2.1 | 2026-11-19 | `playbooks` |
+| `playbook-builder` | 0.3.0 | 2026-12-08 | `playbooks` |
+| `playbook-explorer` | 0.2.2 | 2026-12-08 | `playbooks` |
 | `playbook-qa` | 1.3.2 | 2026-11-19 | `playbooks` |
 | `playbook-eval` | 0.1.0 | 2026-11-19 | `playbooks` |
 | `jmespath-assistant` | 0.1.1 | 2026-11-19 | `playbooks` |
@@ -25,6 +25,10 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 ## Changelog
 
 Newest first.
+
+### playbooks 0.5.0 — 2026-12-08
+- `playbook-builder` 0.3.0: Step 0 also asks for a new playbook's name and labels (with a skip option) and whether the user prefers readable utility apps over compact JMESPath; a rule to stop and ask mid-build instead of trying alternatives; new `references/layout.md` (job positions, branching and iterator layout; untested convention).
+- `playbook-explorer` 0.2.2: ARCH-7 (single simple operations use a native utility app) in the review checklist; String / Array Operations entry in the app cheatsheet.
 
 ### playbooks 0.4.1 — 2026-11-19
 - `playbook-builder` 0.2.1: new `references/agent_capabilities.md` (agent tools, Knowledge items and the AI Hybrid Search step, and when to use which); Iterator wiring recipe pointer; Timer-trigger create shape (Quartz cron).
