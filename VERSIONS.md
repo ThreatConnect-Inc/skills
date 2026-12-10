@@ -9,7 +9,7 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 | Plugin | Version | Last updated |
 |---|---|---|
 | `cti` | 0.4.0 | 2026-10-29 |
-| `playbooks` | 0.5.0 | 2026-12-08 |
+| `playbooks` | 0.5.1 | 2026-12-10 |
 
 ## Skills
 
@@ -17,14 +17,18 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 |---|---|---|---|
 | `intel-lookup` | 0.1.2 | 2026-10-29 | `cti` |
 | `playbook-builder` | 0.3.0 | 2026-12-08 | `playbooks` |
-| `playbook-explorer` | 0.2.2 | 2026-12-08 | `playbooks` |
-| `playbook-qa` | 1.3.2 | 2026-11-19 | `playbooks` |
+| `playbook-explorer` | 0.2.3 | 2026-12-10 | `playbooks` |
+| `playbook-qa` | 1.3.3 | 2026-12-10 | `playbooks` |
 | `playbook-eval` | 0.1.0 | 2026-11-19 | `playbooks` |
 | `jmespath-assistant` | 0.1.1 | 2026-11-19 | `playbooks` |
 
 ## Changelog
 
 Newest first.
+
+### playbooks 0.5.1 — 2026-12-10
+- `playbook-explorer` 0.2.3: ARCH-8 (use the newest version of every app, with the JMESPath v2.0 to v3.0 recipe); LLM-10 (date handling for query-rewrite steps); a gotcha that the diff does not show app-version changes.
+- `playbook-qa` 1.3.3: a harness that pins the agent bypasses the router, so also test through the normal Ask AI path; assert on intermediate parse-step output, not only the final answer.
 
 ### playbooks 0.5.0 — 2026-12-08
 - `playbook-builder` 0.3.0: Step 0 also asks for a new playbook's name and labels (with a skip option) and whether the user prefers readable utility apps over compact JMESPath; a rule to stop and ask mid-build instead of trying alternatives; new `references/layout.md` (job positions, branching and iterator layout; untested convention).
