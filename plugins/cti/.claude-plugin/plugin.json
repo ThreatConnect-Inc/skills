@@ -1,8 +1,9 @@
 {
   "name": "cti",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Cyber threat intelligence skills for a Dataminr/ThreatConnect TIP: natural-language lookup and reporting over CVEs, actors, malware, campaigns and IOCs.",
   "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.dataminr.com/privacy-policy/",
   "author": {
     "name": "Emmet Wray",
     "email": "emmet.wray@dataminr.com"

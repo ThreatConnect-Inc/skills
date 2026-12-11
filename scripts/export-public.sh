@@ -26,7 +26,7 @@ for n in names:
 mp = f"{dest}/.claude-plugin/marketplace.json"
 d = json.load(open(mp)); d["plugins"] = [p for p in d["plugins"] if p["name"] not in names]
 open(mp, "w").write(json.dumps(d, indent=2) + "\n")
-for f in ("README.md", "VERSIONS.md"):
+for f in ["README.md", "VERSIONS.md"] + [os.path.relpath(x, dest) for x in glob.glob(f"{dest}/plugins/*/README.md")]:
     L = open(f"{dest}/{f}").read().split("\n"); out = []; skip = False
     for l in L:
         if l.startswith("### "):

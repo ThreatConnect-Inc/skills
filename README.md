@@ -1,6 +1,6 @@
 # Dataminr CTI Skills
 
-Claude skills for threat intelligence work on the Dataminr and ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a Claude Code plugin marketplace, one plugin per skill.
+Claude skills for threat intelligence work on the Dataminr and ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a Claude Code plugin marketplace with plugins grouped by topic (`playbooks` and `cti`).
 
 ## Plugins and skills
 
@@ -25,6 +25,8 @@ The playbook skills name each other, so Claude hands off between them in one con
 - Claude Code (or claude.ai for skills that work in chat; `scripts/build-chat-zips.sh` builds upload zips).
 - Access to a ThreatConnect/TIP instance, with an API key or the Dataminr ATIP MCP connector. Keep keys in local files such as `.env_<instance>` outside this repo; never commit them.
 - Claude Browser Plugin installed and linked (used for UI testing)
+
+See `plugins/playbooks/README.md` and `plugins/cti/README.md` for exactly what each plugin calls and where credentials go.
 
 Playbook skills can change a live instance. They ask for confirmation, back up before a push and can revert, but try them on a test instance first.
 

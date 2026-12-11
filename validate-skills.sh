@@ -107,6 +107,14 @@ for d in dirs:
         err(f"VERSIONS.md: '{d}' row is {versions_rows.get(d) or 'missing'} but plugin.json says {ver}")
     if ver and not re.search(rf"^###\s+{re.escape(d)}\s+{re.escape(ver)}\b", changelog, re.M):
         warn(f"VERSIONS.md: no changelog heading '### {d} {ver}'")
+    else:
+        em = re.search(rf"^### {re.escape(d)} {re.escape(ver)} .*?\n(.*?)(?=^### |^## |\Z)", changelog, re.S | re.M)
+        notes = [l for l in (em.group(1).split("\n") if em else []) if re.match(r"^- \*\*[^*]+\*\*: ", l)]
+        if not notes:
+            warn(f"VERSIONS.md: '### {d} {ver}' has no release-note bullets ('- **Label**: one plain sentence.')")
+        for l in notes:
+            if len(l) > 220:
+                warn(f"VERSIONS.md: release-note bullet over 220 characters in '### {d} {ver}': {l[:50]}...")
 
     skill_dirs = [s for s in glob.glob(f"{base}/skills/*") if os.path.isdir(s)]
     if not skill_dirs:

@@ -2,14 +2,14 @@
 
 Skills are grouped into plugins by topic. Each plugin is versioned with semver in its `.claude-plugin/plugin.json`: patch = wording or small learnings, minor = new capability or new skill, major = behaviour change. This file indexes the plugins and their skills and holds the changelog. `./validate-skills.sh` fails if a plugin row here disagrees with `plugin.json`.
 
-Release pass: bump `plugin.json`, update the plugin row and the rows of the skills that changed (version and date), add a changelog entry at the top, run `./validate-skills.sh`, commit.
+Release pass: bump `plugin.json`, update the plugin row and the rows of the skills that changed (version and date), add a changelog entry at the top, run `./validate-skills.sh`, commit. Every entry starts with 2 to 5 release-note bullets of the form `- **Label**: one plain sentence.` (what changes for the user, no jargon); other bullets are technical detail. `scripts/release-note.sh <plugin>` turns the release-note bullets into a Slack-ready note.
 
 ## Plugins
 
 | Plugin | Version | Last updated |
 |---|---|---|
-| `cti` | 0.4.0 | 2026-10-29 |
-| `playbooks` | 0.5.1 | 2026-12-10 |
+| `cti` | 0.4.1 | 2026-12-11 |
+| `playbooks` | 0.5.2 | 2026-12-11 |
 
 ## Skills
 
@@ -26,7 +26,20 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 
 Newest first.
 
+### cti 0.4.1 — 2026-12-11
+- **What it does**: a new plugin README explains what the MCP server connects to and where your token goes.
+- **Directory-ready**: added an icon, a license file and a privacy policy link ahead of the Anthropic directory listing.
+- Skills unchanged.
+
+### playbooks 0.5.2 — 2026-12-11
+- **What it does**: a new plugin README lists exactly what the playbooks plugin calls and where your credentials go.
+- **Directory-ready**: added an icon, a license file and a privacy policy link ahead of the Anthropic directory listing.
+- Skills unchanged.
+
 ### playbooks 0.5.1 — 2026-12-10
+- **Newest app versions**: the review checklist now flags older app versions and includes a JMESPath v2.0 → v3.0 upgrade recipe.
+- **Dates**: better handling of questions like "this year" or "last quarter" in query-rewrite steps.
+- **App versions after a build**: the playbook diff doesn't show app-version changes, so it now checks them after a build to make sure the expected versions are in place.
 - `playbook-explorer` 0.2.3: ARCH-8 (use the newest version of every app, with the JMESPath v2.0 to v3.0 recipe); LLM-10 (date handling for query-rewrite steps); a gotcha that the diff does not show app-version changes.
 - `playbook-qa` 1.3.3: a harness that pins the agent bypasses the router, so also test through the normal Ask AI path; assert on intermediate parse-step output, not only the final answer.
 
@@ -47,6 +60,8 @@ Newest first.
 - Hardening from the SkillSpector scan: the builder and explorer scripts that send the API key require an `https://` base URL (localhost excepted), and `fetch_app_doc.sh` only fetches pages on the public ThreatConnect docs host, over https, with a note that fetched text is reference, not instructions.
 
 ### cti 0.4.0 — 2026-10-29
+- **Dataminr ATIP MCP**: the bundled server is now named `dataminr-atip`, so its tools use the `mcp__plugin_cti_dataminr-atip__*` prefix. Update any saved permissions.
+- **Search**: added dataminr, cyber and threat intelligence keywords.
 - The bundled MCP server is now named `dataminr-atip` (was `threatconnect`), shown as Dataminr ATIP. Its tools are now `mcp__plugin_cti_dataminr-atip__*`; update any saved permissions or references to the old prefix.
 - Added search keywords: dataminr, cyber, threat intelligence.
 
