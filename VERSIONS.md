@@ -27,13 +27,11 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 Newest first.
 
 ### cti 0.4.1 — 2026-12-11
-- **What it does**: a new plugin README explains what the MCP server connects to and where your token goes.
-- **Directory-ready**: added an icon, a license file and a privacy policy link ahead of the Anthropic directory listing.
+- **Marketplace prep**: a small series of changes to support the Anthropic Marketplace listing, such as updated READMEs, the Dataminr logo in each plugin and new license files.
 - Skills unchanged.
 
 ### playbooks 0.5.2 — 2026-12-11
-- **What it does**: a new plugin README lists exactly what the playbooks plugin calls and where your credentials go.
-- **Directory-ready**: added an icon, a license file and a privacy policy link ahead of the Anthropic directory listing.
+- **Marketplace prep**: a small series of changes to support the Anthropic Marketplace listing, such as updated READMEs, the Dataminr logo in each plugin and new license files.
 - Skills unchanged.
 
 ### playbooks 0.5.1 — 2026-12-10
