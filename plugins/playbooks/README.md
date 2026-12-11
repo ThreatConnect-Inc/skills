@@ -1,4 +1,4 @@
-# playbooks
+# Dataminr ATIP Playbooks
 
 Skills for building, exploring, testing and evaluating ThreatConnect / Dataminr TIP Playbooks and agents with Claude, plus JMESPath help for playbook transforms.
 

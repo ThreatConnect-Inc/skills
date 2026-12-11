@@ -1,4 +1,4 @@
-# cti
+# Dataminr ATIP CTI
 
 Cyber threat intelligence skills for a Dataminr / ThreatConnect TIP: ask Claude in plain language about CVEs, threat actors, malware, campaigns and IOCs held in your instance, check PIR matches and industry or country impact, and turn results into briefs.
 

@@ -1,6 +1,7 @@
 {
   "name": "playbooks",
-  "version": "0.5.2",
+  "displayName": "Dataminr ATIP Playbooks",
+  "version": "0.5.3",
   "description": "Build, explore, test, QA and evaluate ThreatConnect/TIP Playbooks and agents with Claude, plus JMESPath help for playbook transforms.",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://www.dataminr.com/privacy-policy/",

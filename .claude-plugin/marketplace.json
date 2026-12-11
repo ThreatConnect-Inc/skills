@@ -10,6 +10,7 @@
   "plugins": [
     {
       "name": "cti",
+      "displayName": "Dataminr ATIP CTI",
       "source": "./plugins/cti",
       "description": "CTI skills for a Dataminr/ThreatConnect TIP: natural-language lookup and reporting.",
       "keywords": [
@@ -23,6 +24,7 @@
     },
     {
       "name": "playbooks",
+      "displayName": "Dataminr ATIP Playbooks",
       "source": "./plugins/playbooks",
       "description": "Build, explore, test, QA and evaluate ThreatConnect Playbooks and agents, plus JMESPath help.",
       "keywords": [

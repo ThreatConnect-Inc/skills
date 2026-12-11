@@ -8,8 +8,8 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 
 | Plugin | Version | Last updated |
 |---|---|---|
-| `cti` | 0.4.1 | 2026-12-11 |
-| `playbooks` | 0.5.2 | 2026-12-11 |
+| `cti` | 0.4.2 | 2026-12-11 |
+| `playbooks` | 0.5.3 | 2026-12-11 |
 
 ## Skills
 
@@ -25,6 +25,14 @@ Release pass: bump `plugin.json`, update the plugin row and the rows of the skil
 ## Changelog
 
 Newest first.
+
+### cti 0.4.2 — 2026-12-11
+- **Friendlier names**: the plugins now show in the marketplace as Dataminr ATIP Playbooks and Dataminr ATIP CTI. Install and slash-command names are unchanged.
+- Skills unchanged.
+
+### playbooks 0.5.3 — 2026-12-11
+- **Friendlier names**: the plugins now show in the marketplace as Dataminr ATIP Playbooks and Dataminr ATIP CTI. Install and slash-command names are unchanged.
+- Skills unchanged.
 
 ### cti 0.4.1 — 2026-12-11
 - **Marketplace prep**: a small series of changes to support the Anthropic Marketplace listing, such as updated READMEs, the Dataminr logo in each plugin and new license files.
