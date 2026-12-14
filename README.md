@@ -1,10 +1,11 @@
 # Dataminr CTI Skills
 
-Claude & Codex skills for threat intelligence work on the Dataminr/ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a plugin marketplace with plugins grouped by topic (`playbooks` and `cti`).
+Claude, Codex & GitHub Copilot skills for threat intelligence work on the Dataminr/ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a plugin marketplace with plugins grouped by topic (`playbooks` and `cti`).
 
 Currently functional in:
 - Claude Code
 - ChatGPT Codex
+- GitHub Copilot
 
 ## Plugins and skills
 
@@ -26,7 +27,7 @@ The playbook skills name each other, so the LLM hands off between them in one co
 
 ## Requirements
 
-- Claude Code or ChatGPT Codex
+- Claude Code, ChatGPT Codex or GitHub Copilot
 - Access to a Dataminr TIP instance, with an API key `(if doing playbooks)` or the Dataminr ATIP MCP connector. Keep keys in local files such as `.env_<instance>` outside this repo; never commit them.
 - Claude Browser Plugin installed and linked (used for UI testing)
   - `looking to enable other UI tools in future`
@@ -62,6 +63,25 @@ OR
 - Add Marketplace
 - Paste in ThreatConnect-Inc/skills
 - Choose the plugins to install
+```
+
+### GitHub Copilot
+```
+- On the desktop app, go to Customize
+- + Add
+- Manage Marketplaces
+- Add ThreatConnect-Inc/skills
+- Search for "Dataminr" in the browse catalogue
+- Install the plugins you want
+```
+
+If both plugins don't show after that, add the missing one directly:
+
+```
+- + Add
+- Plugin
+- playbooks@dataminr
+  (or cti@dataminr, whichever plugin you don't see)
 ```
 
 
