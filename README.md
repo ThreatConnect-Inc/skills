@@ -1,30 +1,35 @@
 # Dataminr CTI Skills
 
-Claude skills for threat intelligence work on the Dataminr and ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a Claude Code plugin marketplace with plugins grouped by topic (`playbooks` and `cti`).
+Claude & Codex skills for threat intelligence work on the Dataminr/ThreatConnect TIP platform: intel lookup, playbook and agent building, QA and automation. Published as a plugin marketplace with plugins grouped by topic (`playbooks` and `cti`).
+
+Currently functional in:
+- Claude Code
+- ChatGPT Codex
 
 ## Plugins and skills
 
 Skills are grouped into plugins by topic. Install a plugin to get all of its skills.
 
-- **`playbooks`**: build, explore, test and QA ThreatConnect Playbooks and agents.
-- **`cti`**: cyber threat intelligence skills for a TIP.
+- **`playbooks`**: build, explore, test and QA TIP Playbooks and agents.
+- **`cti`**: cyber threat intelligence skills for the TIP - this works great with the TIP MCP server, also used by the playbook skills to help with data lookups
 
 | Skill | Plugin | What it does |
 |---|---|---|
-| `intel-lookup` | `cti` | Natural-language lookup and reporting over a TIP via the Dataminr ATIP MCP server or API |
+| `intel-lookup` | `cti` | Natural-language lookup and reporting over the TIP via the Dataminr ATIP MCP server or API |
 | `playbook-builder` | `playbooks` | Build, push and live-test Playbooks from their JSON definition |
 | `playbook-explorer` | `playbooks` | Retrieve, explain, audit and diff Playbooks |
 | `playbook-qa` | `playbooks` | QA agent-based playbooks across every trigger pathway |
 | `playbook-eval` | `playbooks` | Design and run agent evals, review model choice per job, find agentic efficiencies |
-| `jmespath-assistant` | `playbooks` | JMESPath help scoped to ThreatConnect Playbooks |
+| `jmespath-assistant` | `playbooks` | JMESPath help scoped to TIP Playbooks |
 
-The playbook skills name each other, so Claude hands off between them in one conversation.
+The playbook skills name each other, so the LLM hands off between them in one conversation.
 
 ## Requirements
 
-- Claude Code (or claude.ai for skills that work in chat; `scripts/build-chat-zips.sh` builds upload zips).
-- Access to a ThreatConnect/TIP instance, with an API key or the Dataminr ATIP MCP connector. Keep keys in local files such as `.env_<instance>` outside this repo; never commit them.
+- Claude Code or ChatGPT Codex
+- Access to a Dataminr TIP instance, with an API key `(if doing playbooks)` or the Dataminr ATIP MCP connector. Keep keys in local files such as `.env_<instance>` outside this repo; never commit them.
 - Claude Browser Plugin installed and linked (used for UI testing)
+  - `looking to enable other UI tools in future`
 
 See `plugins/playbooks/README.md` and `plugins/cti/README.md` for exactly what each plugin calls and where credentials go.
 
@@ -32,12 +37,13 @@ Playbook skills can change a live instance. They ask for confirmation, back up b
 
 ## Install
 
+### Claude Code
 ```
-- In Claude Desktop, go to Settings
-- Plugins
+- In Claude Desktop, go to Plugins (or Manage Plugins)
 - + Add
 - Add Marketplace
 - Paste in ThreatConnect-Inc/skills
+- Choose the plugins to install
 ```
 
 OR
@@ -46,6 +52,16 @@ OR
 /plugin marketplace add ThreatConnect-Inc/skills
 /plugin install playbooks@dataminr
 /plugin install cti@dataminr
+```
+
+### ChatGPT Codex
+```
+- In ChatGPT Desktop, go to Settings
+- Plugins
+- + Add
+- Add Marketplace
+- Paste in ThreatConnect-Inc/skills
+- Choose the plugins to install
 ```
 
 
